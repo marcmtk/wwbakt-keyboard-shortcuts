@@ -1,36 +1,42 @@
 # wwbakt-keyboard-shortcuts
-This project contains a a thin javascript layer providing keyboard shortcuts to the LIMS wwbakt.
+A thin JavaScript layer, installed as a bookmarklet, that adds keyboard shortcuts to the wwBakt LIMS.
 
-Current shortcuts are:
+## Shortcuts
 
-- Alt+1	Problemliste
-- Alt+2	Obsliste
-- Shift+Alt+2	Skift Labafdeling Blod/Andet
-- Alt+T	Tag prøve på OBS liste med dine initialer
-- Shift+Alt+T	Skift gemte initialer
-- Alt+X	Fjern markerede
-- Alt+P	Find patient fane
-- Alt+A	Egen patientliste (dagens patienter)
-- Alt+J / Alt+N	EPN fane
-- Alt+C	Nyt notat
-- Shift+Alt+C	Nyt grønt skema
-- Alt+T	Signer (Tag) notat/skema
-- Alt+L	Sæt patient på liste
-- Alt+S	Vis labsvar fane
-- Alt+M	MiBa
-- Alt+K	Kopiér CPR-nummer
-- Alt+H	Vis genveje
-- Importér/opdatér navneliste (UTF-8 CSV: Navn,Alias. Gemmes i denne browser. Filen sendes ikke til en server.)
-- Alt+H eller Esc lukker
+| Shortcut | Action |
+| --- | --- |
+| Alt+C | Kopiér CPR-nummer |
+| Alt+1 | Problemliste |
+| Alt+2 | Obsliste |
+| Shift+Alt+2 | Skift Labafdeling Blod/Andet |
+| Alt+T | Tag prøve på Obsliste / signér notat / godkend grønt skema |
+| Shift+Alt+T | Skift gemte initialer |
+| Alt+X | Fjern markerede |
+| Alt+P | Find patient fane |
+| Alt+A | Egen patientliste (dagens patienter) |
+| Alt+J / Alt+N | EPN fane |
+| Alt+W | Nyt notat |
+| Shift+Alt+W | Nyt grønt skema |
+| Alt+Q | Skift patientliste (Problem/Afsluttet) |
+| Alt+S | Vis labsvar fane |
+| Alt+M | MiBa |
+| Alt+H | Hurtighjælp |
+| AltGr+H | Alle genveje og import af navneliste |
+| Esc | Luk hjælp |
 
-# Installation
-1. Create a bookmark to consume (doesn't matter for what)
-2. Go to lims-keyboard-layer-bookmarlet.js
-3. Copy the full code
-4. Edit the bookmark from step 1, put the code from step 3 in the URL field, Give it a name, like ⌨️ wwBakt ⌨️
-5. Save
+In lists and trees, the arrow keys move between items and Enter opens the selected one.
 
-# Use
-Click the bookmarklet after logging in to wwbakt. Succesful loading will provide a small toast message, press Alt+H to see available shortcuts
+## Installation
+1. Create a bookmark. The page it points to doesn't matter.
+2. Open `lims-keyboard-layer-bookmarklet.js` and copy the whole line.
+3. Edit the bookmark, paste the line into the URL field and give it a name, e.g. ⌨️ wwBakt ⌨️.
 
+## Use
+Click the bookmarklet after logging in to wwBakt. A short notice confirms the layer is loaded. Press Alt+H for quick help.
 
+## Build
+Edit `lims-keyboard-layer.js`, then run:
+
+```sh
+node build-bookmarklet.mjs
+```

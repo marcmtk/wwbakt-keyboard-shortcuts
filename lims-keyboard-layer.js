@@ -1,7 +1,7 @@
 (()=>{
 
 const CONFIG={
-  version:"2026.09.24.7",
+  version:"2026.11.27.2",
   timings:{
     timeout:5000,
     interval:50,
@@ -13,8 +13,8 @@ const CONFIG={
     tabEpj:"td#tabEpj",
     tabSvar:"td#tabSvar",
 
-    epjButton:"input.epjbutton",
-    obsList:"input#button.obslist",
+    problemList:'button.powerbutton[onclick^="listpt("]',
+    obsList:'button.powerbutton[onclick^="obslist("]',
     contextText:"body > b > span",
     problemRow:"body form table tr table tr#dt-0",
     problemRows:'body form table tr table tr[id^="dt-"]',
@@ -22,7 +22,7 @@ const CONFIG={
     activePatients:"select#ASKPOOL",
 
     treeLab:"input.TreeLab",
-    treeAll:"input.TreeAll",
+    treeAll:'button.powerbutton[onclick*="treeData.explode("]',
     treeItem:"td.TreeUrl",
     treeParent:"td.TreeParent",
     statusOverview:"td#row2.TreeUrl",
@@ -662,7 +662,7 @@ async function openProblemList(){
   const oldRow=getProblemRow();
   const control=await activateLeftControl(
     S.tabPatient,
-    S.epjButton,
+    S.problemList,
     "Problemliste button"
   );
 

@@ -4,8 +4,8 @@ import {fileURLToPath} from "node:url";
 import {Script} from "node:vm";
 
 const here=dirname(fileURLToPath(import.meta.url));
-const sourcePath=resolve(process.argv[2]||resolve(here,"lims-keyboard-layer.txt"));
-const outputPath=resolve(process.argv[3]||resolve(here,"lims-keyboard-layer-bookmarklet.txt"));
+const sourcePath=resolve(process.argv[2]||resolve(here,"lims-keyboard-layer.js"));
+const outputPath=resolve(process.argv[3]||resolve(here,"lims-keyboard-layer-bookmarklet.js"));
 const source=(await readFile(sourcePath,"utf8")).replace(/\r\n?/g,"\n");
 
 new Script(source,{filename:sourcePath});
